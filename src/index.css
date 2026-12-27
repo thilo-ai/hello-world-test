@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0f;
+  --text: #f0f0f0;
+  --brand: #fadb14;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.welcome {
+  position: relative;
+  min-height: 100svh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 7vmin, 4rem);
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.logo {
+  width: min(72vw, 54svh, 30rem);
+  aspect-ratio: 1;
+}
+
+h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+  animation: arrive 900ms 1700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.brand {
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+/* Phones, upright or sideways. Keep in step with PHONE in DotLogo.tsx. */
+@media (max-width: 600px), (max-height: 500px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Zeroed rather than removed, so turning the setting off does not replay it. */
+@media (prefers-reduced-motion: reduce) {
+  h1 {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
